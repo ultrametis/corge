@@ -1,0 +1,26 @@
+{
+  "name": "codex-adapter",
+  "version": "0.2.0",
+  "private": true,
+  "description": "把 Codex CLI 的 Responses API 转接到 z.ai Coding Plan / DeepSeek 的 Chat Completions API",
+  "type": "module",
+  "bin": {
+    "codex-adapter": "src/cli.mjs"
+  },
+  "scripts": {
+    "start": "node src/cli.mjs start",
+    "models": "node src/cli.mjs models",
+    "check": "node src/cli.mjs check",
+    "test": "node --test test/*.test.mjs",
+    "test:e2e": "node test/e2e-codex.mjs",
+    "test:bundle": "node test/bundle.mjs",
+    "build": "node build/build.mjs"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "postject": "^1.0.0-alpha.6"
+  }
+}

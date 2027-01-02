@@ -1,0 +1,4 @@
+# 复制到 ~/.codex/deepseek.config.toml，然后运行：codex --profile deepseek
+# 模型名不写死：适配器会从上游 /models 自动获取并替换 Codex 的默认模型。
+model_provider = "deepseek"
+model_reasoning_effort = "medium"

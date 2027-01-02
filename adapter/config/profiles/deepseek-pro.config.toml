@@ -1,0 +1,8 @@
+# 复制到 ~/.codex/deepseek-pro.config.toml，然后运行：codex --profile deepseek-pro
+# 注意：此文件不会自动固定到 Pro 模型；需要 Pro 时用
+#   codex-adapter run --profile deepseek-pro
+# 或在 Codex 的模型选择器中选 deepseek-v4-pro。
+# 若确实要固定，可取消下一行注释。
+# model = "deepseek-v4-pro"
+model_provider = "deepseek"
+model_reasoning_effort = "high"

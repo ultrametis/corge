@@ -1,0 +1,31 @@
+# codex-adapter 基础配置片段
+# 把以下内容追加到 ~/.codex/config.toml（Windows: %USERPROFILE%\.codex\config.toml）
+# 再把 profiles/ 下的 *.config.toml 复制到 ~/.codex/，即可用 codex --profile zai 等。
+#
+# 模型名、上下文长度与最大输出长度都在填入 key 后由适配器从上游 /models 自动获取：
+#   model_catalog_url 让 Codex 直接读取适配器生成的模型目录。
+#
+# 先给适配器与 Codex 设置相同的独立令牌（请勿使用上游密钥），再启动适配器：
+#   $env:ADAPTER_TOKEN = [guid]::NewGuid().ToString("N")
+#   node adapter/src/adapter.mjs --port 8787
+# 或直接使用脚本（会自动启动适配器并选择模型）：
+#   pwsh adapter/config/run-codex.ps1 -Profile zai
+
+[model_providers.zai]
+name = "Z.ai Coding Plan (adapter)"
+base_url = "http://127.0.0.1:8787/zai/v1"
+model_catalog_url = "http://127.0.0.1:8787/zai/v1/models"
+env_key = "ADAPTER_TOKEN"
+wire_api = "responses"
+# 适配器失败时不要重试太多次，避免把 4xx 放大成长时间等待。
+request_max_retries = 1
+stream_max_retries = 1
+
+[model_providers.deepseek]
+name = "DeepSeek (adapter)"
+base_url = "http://127.0.0.1:8787/deepseek/v1"
+model_catalog_url = "http://127.0.0.1:8787/deepseek/v1/models"
+env_key = "ADAPTER_TOKEN"
+wire_api = "responses"
+request_max_retries = 1
+stream_max_retries = 1
